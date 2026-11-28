@@ -125,7 +125,6 @@
     margin-inline: -1rem;
     background-color: var(--color-surface-secondary);
     border-radius: var(--border-radius-lg);
-    border: 1px solid var(--color-border);
 
     .row {
       display: flex;

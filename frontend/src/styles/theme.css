@@ -2,8 +2,8 @@
   --color-base: hsl(0deg 0% 4%);
   --color-surface: hsl(0deg 0% 9%);
   --color-surface-secondary: hsl(0deg 0% 12%);
-  --color-surface-tertiary: hsl(0deg 0% 13%);
-  --color-container: hsl(0deg 0% 20%);
+  --color-surface-tertiary: hsl(0deg 0% 15%);
+  --color-container: hsl(0deg 0% 28%);
   --color-text: hsl(0deg 0% 80%);
   --color-text-secondary: hsl(0deg 0% 70%);
   --color-text-tertiary: hsl(0deg 0% 60%);
@@ -38,10 +38,14 @@
   --font-xl-size: 1.75rem;
   --font-xl-line-height: 1.2;
 
-  --field-background-color: var(--color-surface-secondary);
+  --transition-duration: 200ms;
+
+  --shadow-drop-sm: 0 1px 1px hsl(0deg 0% 0% / 0.2);
+  --shadow-inset-outline: inset 0 0 0 1px hsl(0deg 0% 100% / 0.05);
+
+  --field-background-color: var(--color-surface-tertiary);
   --field-outline-color: var(--color-outline);
   --field-hovered-outline-color: var(--color-outline-hover);
-  --field-hovered-background-color: var(--color-surface-tertiary);
   --field-focused-outline-color: var(--color-primary);
   --field-focused-ring: var(--color-primary-ring);
 

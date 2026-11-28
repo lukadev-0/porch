@@ -20,20 +20,22 @@
       display: block;
       width: 100%;
       padding: 0 0.75rem;
-      height: 2.5rem;
+      height: 2.25rem;
       border-radius: var(--border-radius);
       background-color: var(--field-background-color);
       border: 1px solid var(--field-outline-color);
+      outline: 12px solid transparent;
+      font-size: var(--font-sm-size);
+      box-shadow: var(--shadow-drop-sm);
 
-      &:hover,
-      &:focus {
+      &:hover {
         border-color: var(--field-hovered-outline-color);
-        background-color: var(--field-hovered-background-color);
       }
 
       &:focus {
         outline: 3px solid var(--field-focused-ring);
         border-color: var(--field-focused-outline-color);
+        transition: outline var(--transition-duration);
       }
     }
   }

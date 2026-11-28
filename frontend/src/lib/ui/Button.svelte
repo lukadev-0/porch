@@ -61,18 +61,21 @@
 
       position: relative;
       color: var(--_text-color);
-      height: 2.25rem;
+      height: 2rem;
       padding-inline: 0.75rem;
       font-size: var(--font-sm-size);
       line-height: var(--font-sm-line-height);
-      font-weight: 600;
+      font-weight: 500;
       background:
         linear-gradient(hsl(0deg 0% 100% / var(--_background-overlay-opacity))),
         linear-gradient(hsl(0deg 0% 100% / var(--_overlay-strength)), transparent),
         linear-gradient(var(--_background-color));
       border: none;
       border-radius: var(--border-radius);
-      box-shadow: inset 0 0 0 1px hsl(0deg 0% 100% / calc(var(--_overlay-strength) * 1.5));
+      box-shadow:
+        inset 0 0 0 1px hsl(0deg 0% 100% / calc(var(--_overlay-strength) * 0.5)),
+        inset 0 1px 1px hsl(0deg 0% 100% / calc(var(--_overlay-strength) * 1.5)),
+        var(--shadow-drop-sm);
 
       &[disabled] {
         opacity: 0.7;

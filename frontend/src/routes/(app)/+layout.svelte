@@ -5,7 +5,7 @@
   const { children, data } = $props();
 
   const navItems = $derived([
-    { label: "Home", href: "/" },
+    { label: "Home", href: "/", exact: true },
     ...(data.user.is_admin ? [{ label: "Users", href: "/users" }] : []),
   ]);
 
@@ -21,7 +21,11 @@
 
     <nav class="nav">
       {#each navItems as navItem}
-        <a class="nav-item" href={navItem.href} data-active={navItem.href === page.url.pathname}>
+        {@const currentUrl = page.url.href.replace(/\/$/, "")}
+        {@const itemUrl = new URL(navItem.href, currentUrl).href.replace(/\/$/, "")}
+        {@const isActive =
+          currentUrl === itemUrl || (!navItem.exact && currentUrl.startsWith(`${itemUrl}/`))}
+        <a class="nav-item" href={navItem.href} data-active={isActive}>
           {navItem.label}
         </a>
       {/each}
@@ -100,6 +104,9 @@
     &[data-active="true"] {
       --background-color: var(--color-primary-container);
       color: var(--color-on-primary-container);
+      &::after {
+        box-shadow: var(--shadow-inset-outline);
+      }
     }
   }
 
@@ -131,5 +138,6 @@
     border-radius: var(--border-radius-lg);
     padding-inline: calc(max(2rem, 50vw - 30rem));
     padding-block: 2rem;
+    box-shadow: var(--shadow-inset-outline);
   }
 </style>
