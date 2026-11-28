@@ -9,6 +9,7 @@
   --color-text-tertiary: hsl(0deg 0% 60%);
   --color-border: hsl(0deg 0% 18%);
   --color-outline: hsl(0deg 0% 30%);
+  --color-outline-overlay: hsl(0deg 0% 100% / 0.05);
   --color-outline-hover: hsl(0deg 0% 35%);
 
   --color-primary: hsl(var(--accent-hue) 80% 70%);
@@ -41,7 +42,7 @@
   --transition-duration: 200ms;
 
   --shadow-drop-sm: 0 1px 1px hsl(0deg 0% 0% / 0.2);
-  --shadow-inset-outline: inset 0 0 0 1px hsl(0deg 0% 100% / 0.05);
+  --shadow-inset-outline: inset 0 0 0 1px var(--color-outline-overlay);
 
   --field-background-color: var(--color-surface-tertiary);
   --field-outline-color: var(--color-outline);
@@ -68,4 +69,9 @@
   font-family: var(--font-family-ui);
   font-size: var(--font-body-size);
   line-height: var(--font-body-line-height);
+}
+
+hr {
+  border: none;
+  border-bottom: 1px solid var(--color-outline-overlay);
 }

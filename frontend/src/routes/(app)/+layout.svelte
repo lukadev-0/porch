@@ -34,6 +34,7 @@
     <div class="sign-out">
       <button onclick={signOut}>Sign out</button>
     </div>
+    <div class="sidebar-footer">Secured by Porch</div>
   </header>
   <main>
     {@render children()}
@@ -50,7 +51,9 @@
   }
 
   .sidebar {
-    --inline-padding: 0.75rem;
+    --outer-padding: 0.5rem;
+    --inner-padding: 0.75rem;
+    --total-padding: calc(var(--outer-padding) + var(--inner-padding));
     position: fixed;
     left: 0;
     top: 0;
@@ -58,20 +61,22 @@
     display: flex;
     flex-direction: column;
     width: var(--sidebar-width);
-    padding: 0.5rem;
     flex-shrink: 0;
+    padding-block: var(--outer-padding);
   }
 
   .site-name {
     font-weight: 600;
-    padding-inline: var(--inline-padding);
+    padding-inline: var(--total-padding);
     padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-outline-overlay);
   }
 
   .nav {
     display: flex;
     flex-direction: column;
     padding-block: 0.5rem;
+    padding-inline: var(--outer-padding);
   }
 
   .nav-item {
@@ -82,7 +87,7 @@
     color: var(--color-text-secondary);
     text-decoration: none;
     height: 2.25rem;
-    padding-inline: var(--inline-padding);
+    padding-inline: var(--inner-padding);
     font-size: var(--font-sm-size);
     font-weight: 500;
 
@@ -110,24 +115,36 @@
     }
   }
 
+  .sign-out,
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-inline: var(--inline-padding);
+    padding-block: 0.5rem;
+    text-align: center;
+    border-top: 1px solid var(--color-outline-overlay);
+  }
+
   .sign-out {
     margin-block-start: auto;
-    padding-inline: var(--inline-padding);
-    padding-block: 0.25rem;
-
     button {
+      font-size: var(--font-sm-size);
+      font-weight: 500;
       width: 100%;
       background: none;
       border: none;
-      font-size: var(--font-sm-size);
-      font-weight: 500;
-      height: 2.25rem;
       color: var(--color-text);
 
       &:hover {
         color: var(--color-on-primary-container);
       }
     }
+  }
+
+  .sidebar-footer {
+    font-size: var(--font-xs-size);
+    color: var(--color-text-secondary);
   }
 
   main {
