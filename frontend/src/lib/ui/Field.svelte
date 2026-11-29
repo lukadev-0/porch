@@ -10,7 +10,7 @@
   const { label, children, error }: Props = $props();
 </script>
 
-<div data-porch-component="Field">
+<div data-porch-component="Field" class="root">
   <label>
     <div class="label-text">
       {label}
@@ -26,6 +26,10 @@
 
 <style>
   @layer component {
+    .root {
+      padding-block-end: 0.5rem;
+    }
+
     label {
       display: block;
     }
@@ -35,7 +39,7 @@
       font-size: var(--font-sm-size);
       line-height: var(--font-sm-line-height);
       font-weight: 500;
-      margin-block: 0.25rem;
+      margin-block-end: 0.25rem;
     }
 
     .error {

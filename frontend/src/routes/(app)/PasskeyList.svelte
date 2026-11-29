@@ -2,8 +2,14 @@
   import { finishPasskeyRegistration, startPasskeyRegistration } from "#lib/client/sdk.gen.ts";
   import type { UserPasskey } from "#lib/client/types.gen.ts";
   import Button from "#lib/ui/Button.svelte";
+  import Dialog from "#lib/ui/Dialog.svelte";
+  import DialogBody from "#lib/ui/DialogBody.svelte";
+  import DialogFooter from "#lib/ui/DialogFooter.svelte";
+  import DialogTitle from "#lib/ui/DialogTitle.svelte";
   import Field from "#lib/ui/Field.svelte";
   import Input from "#lib/ui/Input.svelte";
+  import List from "#lib/ui/List.svelte";
+  import ListItem from "#lib/ui/ListItem.svelte";
   import type { EventHandler } from "svelte/elements";
 
   type Props = {
@@ -14,10 +20,12 @@
 
   const { userId, passkeys, invalidate }: Props = $props();
 
+  let dialogOpen = $state(false);
+
   let registering = $state(false);
   let registerError: string | undefined = $state(undefined);
 
-  const registerPasskey = async (name: string) => {
+  const registerPasskey = async (form: HTMLFormElement, name: string) => {
     const { data: registration } = await startPasskeyRegistration({
       path: {
         user_id: userId,
@@ -45,19 +53,22 @@
       throwOnError: true,
     });
 
-    invalidate();
+    await invalidate();
+    dialogOpen = false;
+    form.reset();
   };
 
   const handleRegisterPasskeySubmit: EventHandler<SubmitEvent, HTMLFormElement> = async (event) => {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const name = formData.get("name")?.toString() ?? "";
 
     registering = true;
 
     try {
-      await registerPasskey(name);
+      await registerPasskey(form, name);
     } catch (error) {
       console.error(error);
       registerError = "Could not register passkey.";
@@ -70,30 +81,36 @@
 <section>
   <h2>Passkeys</h2>
 
-  {#each passkeys as passkey}
-    <article class="passkey">
-      <h3>{passkey.name}</h3>
-      <p>ID: {passkey.id}</p>
-    </article>
-  {:else}
-    <p>No passkeys yet.</p>
-  {/each}
+  <List>
+    {#each passkeys as passkey}
+      <ListItem>
+        {passkey.name}
+      </ListItem>
+    {/each}
+    <ListItem>
+      <button onclick={() => (dialogOpen = true)} data-list-action="primary">+ Add passkey</button>
+    </ListItem>
+  </List>
+</section>
 
+<Dialog bind:open={dialogOpen}>
+  <DialogTitle>Add a passkey</DialogTitle>
   <form onsubmit={handleRegisterPasskeySubmit}>
-    <h3>Add a passkey</h3>
-    <Field label="Name">
-      <Input name="name" required />
-    </Field>
-    <div class="row">
-      <Button loading={registering}>Register</Button>
+    <DialogBody>
+      <Field label="Name">
+        <Input name="name" required />
+      </Field>
+    </DialogBody>
+    <DialogFooter>
       {#if registerError !== undefined}
         <div class="error">
           {registerError}
         </div>
       {/if}
-    </div>
+      <Button variant="primary" loading={registering}>Register</Button>
+    </DialogFooter>
   </form>
-</section>
+</Dialog>
 
 <style>
   h2 {
@@ -103,40 +120,9 @@
     margin-bottom: 1rem;
   }
 
-  h3 {
-    font-weight: 500;
-  }
-
-  .passkey {
-    margin-bottom: 1rem;
-
-    p {
-      font-size: var(--font-sm-size);
-      line-height: var(--font-sm-line-height);
-      color: var(--color-text-secondary);
-    }
-  }
-
-  form {
-    display: flex;
-    flex-direction: column;
-    margin-block: 2rem;
-    gap: 0.5rem;
-    padding: 1rem;
-    margin-inline: -1rem;
-    background-color: var(--color-surface-secondary);
-    border-radius: var(--border-radius-lg);
-
-    .row {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .error {
-      color: var(--color-danger);
-      font-size: var(--font-sm-size);
-      line-height: var(--font-sm-line-height);
-    }
+  .error {
+    color: var(--color-danger);
+    font-size: var(--font-sm-size);
+    line-height: var(--font-sm-line-height);
   }
 </style>

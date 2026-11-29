@@ -1,13 +1,16 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+
   import Spinner from "./Spinner.svelte";
+  import type { MouseEventHandler } from "svelte/elements";
 
   type Props = {
     children: Snippet;
-    variant?: "default" | "primary";
+    variant?: "default" | "primary" | "danger";
     loading?: boolean;
     disabled?: boolean;
     type?: "button" | "submit" | "reset";
+    onclick?: MouseEventHandler<HTMLButtonElement>;
   };
 
   const {

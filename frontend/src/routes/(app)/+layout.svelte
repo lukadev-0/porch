@@ -68,7 +68,7 @@
   .site-name {
     font-weight: 600;
     padding-inline: var(--total-padding);
-    padding-block: 0.5rem;
+    padding-block: 0.75rem;
     border-bottom: 1px solid var(--color-outline-overlay);
   }
 

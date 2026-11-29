@@ -6,8 +6,16 @@
   import { createUser } from "#lib/client/sdk.gen.ts";
   import { invalidate } from "$app/navigation";
   import Meta from "#lib/Meta.svelte";
+  import List from "#lib/ui/List.svelte";
+  import ListItem from "#lib/ui/ListItem.svelte";
+  import Dialog from "#lib/ui/Dialog.svelte";
+  import DialogTitle from "#lib/ui/DialogTitle.svelte";
+  import DialogBody from "#lib/ui/DialogBody.svelte";
+  import DialogFooter from "#lib/ui/DialogFooter.svelte";
 
   const { data } = $props();
+
+  let dialogOpen = $state(false);
 
   let creating = $state(false);
   let createError: string | undefined = $state(undefined);
@@ -34,6 +42,7 @@
       await invalidate("app:users");
 
       form.reset();
+      dialogOpen = false;
     } catch (error) {
       console.error(error);
       createError = "Could not create user.";
@@ -47,35 +56,44 @@
 
 <h1>Users</h1>
 
-{#each data.users as user}
-  <article>
-    <h2>
-      <a href="/users/{user.id}">@{user.name}</a>
-      {#if user.is_admin}
-        <div class="admin-badge">Admin</div>
-      {/if}
-    </h2>
-    <div class="description">{user.display_name} (ID: {user.id})</div>
-  </article>
-{/each}
+<List>
+  {#each data.users as user}
+    <ListItem>
+      <h2>
+        <a href="/users/{user.id}" data-list-action>@{user.name}</a>
+        {#if user.is_admin}
+          <div class="admin-badge">Admin</div>
+        {/if}
+      </h2>
+      <div class="description">{user.display_name}</div>
+    </ListItem>
+  {/each}
+  <ListItem>
+    <button data-list-action="primary" onclick={() => (dialogOpen = true)}> + Add user </button>
+  </ListItem>
+</List>
 
-<form onsubmit={handleCreateUserSubmit}>
-  <h2>Add a user</h2>
-  <Field label="Username">
-    <Input name="username" required />
-  </Field>
-  <Field label="Display name">
-    <Input name="display_name" required />
-  </Field>
-  <div class="row">
-    <Button loading={creating}>Create</Button>
-    {#if createError !== undefined}
-      <div class="error">
-        {createError}
-      </div>
-    {/if}
-  </div>
-</form>
+<Dialog bind:open={dialogOpen}>
+  <DialogTitle>Add a user</DialogTitle>
+  <form onsubmit={handleCreateUserSubmit}>
+    <DialogBody>
+      <Field label="Username">
+        <Input name="username" required />
+      </Field>
+      <Field label="Display name">
+        <Input name="display_name" required />
+      </Field>
+    </DialogBody>
+    <DialogFooter>
+      {#if createError !== undefined}
+        <div class="error">
+          {createError}
+        </div>
+      {/if}
+      <Button variant="primary" loading={creating}>Create</Button>
+    </DialogFooter>
+  </form>
+</Dialog>
 
 <style>
   h1 {
@@ -90,10 +108,6 @@
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
-
-    a {
-      color: var(--color-on-primary-container);
-    }
   }
 
   .admin-badge {
@@ -106,36 +120,15 @@
     border-radius: var(--border-radius);
   }
 
-  article {
-    margin-bottom: 1rem;
-
-    .description {
-      font-size: var(--font-sm-size);
-      line-height: var(--font-sm-line-height);
-      color: var(--color-text-secondary);
-    }
+  .description {
+    font-size: var(--font-sm-size);
+    line-height: var(--font-sm-line-height);
+    color: var(--color-text-secondary);
   }
 
-  form {
-    display: flex;
-    flex-direction: column;
-    margin-block: 2rem;
-    gap: 0.5rem;
-    padding: 1rem;
-    margin-inline: -1rem;
-    background-color: var(--color-surface-secondary);
-    border-radius: var(--border-radius-lg);
-
-    .row {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .error {
-      color: var(--color-danger);
-      font-size: var(--font-sm-size);
-      line-height: var(--font-sm-line-height);
-    }
+  .error {
+    color: var(--color-danger);
+    font-size: var(--font-sm-size);
+    line-height: var(--font-sm-line-height);
   }
 </style>
