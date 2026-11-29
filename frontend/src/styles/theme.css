@@ -55,15 +55,15 @@
 
   --button-background-color: var(--color-container);
   --button-text-color: var(--color-text);
-  --button-overlay-strength: 0.05;
+  --button-overlay-strength: 0.1;
 
   --button-primary-background-color: var(--color-primary);
   --button-primary-text-color: var(--color-on-primary);
-  --button-primary-overlay-strength: 0.2;
+  --button-primary-overlay-strength: 0.25;
 
   --button-danger-background-color: var(--color-danger);
   --button-danger-text-color: var(--color-on-danger);
-  --button-danger-overlay-strength: 0.1;
+  --button-danger-overlay-strength: 0.2;
 
   --button-text-background-color: transparent;
   --button-text-text-color: var(--color-on-primary-container);
