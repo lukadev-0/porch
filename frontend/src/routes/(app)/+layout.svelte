@@ -1,6 +1,8 @@
 <script lang="ts">
+  import Button from "#lib/ui/Button.svelte";
   import { refreshAll } from "$app/navigation";
   import { page } from "$app/state";
+  import SignOutIcon from "@lucide/svelte/icons/log-out";
 
   const { children, data } = $props();
 
@@ -31,8 +33,14 @@
       {/each}
     </nav>
 
-    <div class="sign-out">
-      <button onclick={signOut}>Sign out</button>
+    <div class="user-card">
+      <div class="user-card-user-info">
+        <div class="user-card-display-name">{data.user.display_name}</div>
+        <div class="user-card-username">@{data.user.name}</div>
+      </div>
+      <Button square size="small" onclick={() => signOut()}>
+        <SignOutIcon size="1rem" />
+      </Button>
     </div>
     <div class="sidebar-footer">Secured by Porch</div>
   </header>
@@ -115,36 +123,36 @@
     }
   }
 
-  .sign-out,
-  .sidebar-footer {
+  .user-card {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-inline: var(--inline-padding);
-    padding-block: 0.5rem;
-    text-align: center;
-    border-top: 1px solid var(--color-outline-overlay);
+    align-items: center;
+    margin-block-start: auto;
+    margin-inline: var(--outer-padding);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
   }
 
-  .sign-out {
-    margin-block-start: auto;
-    button {
-      font-size: var(--font-sm-size);
-      font-weight: 500;
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--color-text);
+  .user-card-user-info {
+    padding-inline: 0.25rem;
+    flex-grow: 1;
+    line-height: 1.3;
+  }
 
-      &:hover {
-        color: var(--color-on-primary-container);
-      }
-    }
+  .user-card-display-name {
+    font-size: var(--font-sm-size);
+  }
+
+  .user-card-username {
+    font-size: var(--font-xs-size);
+    color: var(--color-text-secondary);
   }
 
   .sidebar-footer {
     font-size: var(--font-xs-size);
     color: var(--color-text-secondary);
+    text-align: center;
+    padding: var(--outer-padding);
   }
 
   main {

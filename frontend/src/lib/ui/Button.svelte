@@ -7,6 +7,8 @@
   type Props = {
     children: Snippet;
     variant?: "default" | "primary" | "danger";
+    size?: "default" | "small";
+    square?: boolean;
     loading?: boolean;
     disabled?: boolean;
     type?: "button" | "submit" | "reset";
@@ -16,6 +18,8 @@
   const {
     children,
     variant = "default",
+    size = "default",
+    square = false,
     loading = false,
     disabled = false,
     ...props
@@ -24,8 +28,10 @@
 
 <button
   data-porch-component="Button"
-  data-variant={variant}
-  data-loading={loading}
+  data-variant={variant === "default" ? null : variant}
+  data-size={size === "default" ? null : size}
+  data-square={square ? "" : null}
+  data-loading={loading ? "" : null}
   disabled={disabled || loading}
   {...props}
 >
@@ -47,6 +53,7 @@
       --_overlay-strength: var(--button-overlay-strength);
       --_background-overlay-opacity: 0;
       --_focus-ring: var(--_text-color);
+      --_size: 2rem;
 
       &[data-variant="primary"] {
         --_text-color: var(--button-primary-text-color);
@@ -62,9 +69,15 @@
         --_focus-ring: var(--_background-color);
       }
 
+      &[data-size="small"] {
+        --_size: 1.75rem;
+      }
+
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--_text-color);
-      height: 2rem;
       padding-inline: 0.75rem;
       font-size: var(--font-sm-size);
       line-height: var(--font-sm-line-height);
@@ -79,6 +92,12 @@
         inset 0 0 0 1px hsl(0deg 0% 100% / calc(var(--_overlay-strength) * 0.5)),
         inset 0 1px 1px hsl(0deg 0% 100% / calc(var(--_overlay-strength) * 1.5)),
         var(--shadow-drop-sm);
+      height: var(--_size);
+
+      &[data-square] {
+        width: var(--_size);
+        padding: 0;
+      }
 
       &[disabled] {
         opacity: 0.7;
@@ -97,7 +116,7 @@
         outline-offset: 2px;
       }
 
-      &[data-loading="true"] .text {
+      &[data-loading] .text {
         opacity: 0;
       }
     }
