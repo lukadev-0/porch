@@ -71,6 +71,15 @@ impl UserStorage for MemoryStorage {
             .cloned()
             .ok_or(StorageError::NoExist)
     }
+
+    async fn delete_user(&mut self, id: UserId) -> StorageResult<()> {
+        let mut state = self.write();
+        state.users.remove(&id);
+        state.user_passkeys.remove(&id);
+        state.user_passkey_registrations.remove(&id);
+        state.sessions.retain(|_, session| session.user_id != id);
+        Ok(())
+    }
 }
 
 impl PasskeyStorage for MemoryStorage {

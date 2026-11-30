@@ -65,6 +65,17 @@ impl IdentityService {
         storage: &mut impl UserStorage,
         name: &str,
     ) -> ServiceResult<User> {
-        Ok(storage.get_user_by_name(&name).await?)
+        Ok(storage.get_user_by_name(name).await?)
+    }
+
+    pub async fn delete_user(
+        &self,
+        storage: &mut impl UserStorage,
+        actor: &Actor,
+        id: UserId,
+    ) -> ServiceResult<()> {
+        actor.must_be_admin()?;
+        storage.delete_user(id).await?;
+        Ok(())
     }
 }

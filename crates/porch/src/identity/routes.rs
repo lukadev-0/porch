@@ -4,6 +4,7 @@ use aide::axum::ApiRouter;
 use aide::axum::routing::get_with;
 use aide::transform::TransformOperation;
 use axum::extract::{FromRef, Path, State};
+use axum::response::NoContent;
 use axum::{Extension, Json};
 use schemars::JsonSchema;
 use serde::Deserialize;
@@ -26,7 +27,8 @@ where
         )
         .api_route(
             "/users/{user_id}",
-            get_with(get_user_by_id, get_user_by_id_docs),
+            get_with(get_user_by_id, get_user_by_id_docs)
+                .delete_with(delete_user, delete_user_docs),
         )
         .with_path_items(|path| path.tag("Identity"))
 }
@@ -77,4 +79,20 @@ async fn get_user_by_id(
 
 fn get_user_by_id_docs(op: TransformOperation) -> TransformOperation {
     op.id("getUserById").summary("Get user by ID")
+}
+
+async fn delete_user(
+    State(mut storage): State<AppStorage>,
+    State(identity): State<Arc<IdentityService>>,
+    Extension(actor): Extension<Arc<Actor>>,
+    Path(path): Path<SelectUser>,
+) -> ApiResult<NoContent> {
+    identity
+        .delete_user(&mut storage, &actor, path.user_id.resolve(&actor)?)
+        .await?;
+    Ok(NoContent)
+}
+
+fn delete_user_docs(op: TransformOperation) -> TransformOperation {
+    op.id("deleteUser").summary("Delete a user")
 }

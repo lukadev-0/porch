@@ -30,4 +30,5 @@ pub trait UserStorage: Storage {
     fn get_users(&mut self) -> impl Future<Output = StorageResult<Vec<User>>> + Send;
     fn get_user_by_id(&mut self, id: UserId) -> impl Future<Output = StorageResult<User>> + Send;
     fn get_user_by_name(&mut self, name: &str) -> impl Future<Output = StorageResult<User>> + Send;
+    fn delete_user(&mut self, id: UserId) -> impl Future<Output = StorageResult<()>> + Send;
 }
